@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Клуб — {{ site.brand }}</title>
+<meta name="description" content="{{ club.hero.sub }}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ site.domain }}/assets/og.png">
+<meta property="og:url" content="{{ site.domain }}{{ og_path }}">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/">← На главную</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow fade">{{ club.hero.eyebrow }}</div>
+  <h1 class="room-name fade">{{ club.hero.title }}</h1>
+  <p class="room-full fade">{{ club.hero.sub }}</p>
+</section>
+
+<section class="h-band">
+  <div class="wrap">
+    <h2 class="h-title">{{ club.open.title }}</h2>
+    <div class="tier-price">{{ club.open.price }}</div>
+    <p class="h-body">{{ club.open.lead }}</p>
+    <ul class="ticks">
+      {% for i in club.open.points %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+    <div class="btn-pair" style="margin-top:1.8rem">
+      <a class="cta cta-inline" href="/rooms/">Выбрать рум</a>
+      <a class="cta cta-inline cta-ghost" href="{{ site.telegram }}" target="_blank" rel="noopener">Написать в телеграм</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap h-sec">
+  <h2 class="h-title">{{ club.tiers.title }}</h2>
+  <p class="h-body">{{ club.tiers.lead }}</p>
+  <div class="vs">
+    {% for t in club.tiers.list %}
+    <div class="vs-col">
+      <div class="vs-head vs-tier">{{ t.name }}</div>
+      <div class="tier-price">{{ t.price }}</div>
+      <ul class="ticks">
+        {% for i in t.points %}<li>{{ i }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  <a class="cta cta-inline" href="{{ site.telegram }}" target="_blank" rel="noopener">{{ club.tiers.cta }}</a>
+</section>
+
+<section class="h-band">
+  <div class="wrap">
+    <h2 class="h-title">{{ club.server.title }}</h2>
+    <p class="h-body">{{ club.server.text }}</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">{{ site.footer_note }}</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ room.name }} — {{ site.brand }}</title>
+<meta name="description" content="{{ room.intro }}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ site.domain }}/assets/og.png">
+<meta property="og:url" content="{{ site.domain }}{{ og_path }}">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/rooms/">← Все румы</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow fade">{{ room.network }}</div>
+  <h1 class="room-name fade">{{ room.name }}</h1>
+  <p class="room-full fade">{{ room.intro }}</p>
+</section>
+
+<section class="verdict">
+  <div class="wrap">
+    <div class="verdict-inner">
+      {%- for v in room.verdict %}
+      <div class="v-cell">
+        <div class="v-label">{{ v.label }}</div>
+        <div class="v-value v-{{ v.tone }}">{{ v.value }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap cols">
+  <main>
+    {%- for s in room.sections %}
+      {%- if s.callout %}
+    <div class="callout callout--between">
+      <p class="c-lead">{{ s.lead }}</p>
+      <p>{{ s.body }}</p>
+    </div>
+      {%- else %}
+    <div class="block">
+      <div class="block-head"><h2>{{ s.title }}</h2>{% if s.checked %}<span class="checked">проверено {{ s.checked }}</span>{% endif %}</div>
+      <div class="rows">
+        {%- for r in s.rows %}
+        <div class="row"><div class="k">{{ r.k }}</div><div class="val">{{ r.v | safe }}</div></div>
+        {%- endfor %}
+      </div>
+    </div>
+      {%- endif %}
+    {%- endfor %}
+
+    <div class="block">
+      <div class="block-head"><h2>Как зарегистрироваться</h2></div>
+      <ol class="steps">
+        {%- for st in room.steps %}
+        {%- if st.promo and not room.promo_code %}{% continue %}{% endif %}
+        <li{% if st.key %} class="key"{% endif %}>{{ st.text | safe }}{% if st.contact %} — <a href="{{ site.telegram }}" target="_blank" rel="noopener">напиши в телеграм</a>{% endif %}
+          {%- if st.copy_link %}
+          <span class="linkbox"><code id="reflink">{{ go_url }}</code><button class="copy" type="button" data-copy="#reflink">Копировать</button></span>
+          {%- endif %}
+          {%- if st.promo %}
+          <span class="linkbox"><code id="promocode">{{ room.promo_code }}</code><button class="copy" type="button" data-copy="#promocode">Копировать</button></span>
+          {%- endif %}
+          {%- if st.note %}
+          <span class="step-note">{{ st.note }}</span>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+
+  </main>
+
+  <aside class="side">
+    <div class="card">
+      <h3>{{ room.sidebar.title }}</h3>
+      <p class="sub">{{ room.sidebar.sub }}</p>
+      <button class="cta" type="button" data-copy="#reflink">Скопировать ссылку</button>
+      <p class="fine">{{ room.sidebar.fine }}</p>
+      {%- if link_is_placeholder %}
+      <div class="pill">ссылка не подтверждена</div>
+      {%- endif %}
+    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="wrap">{{ site.footer_note }}</div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var t=document.querySelector(btn.dataset.copy).textContent.trim();
+    navigator.clipboard.writeText(t).then(function(){
+      var old=btn.textContent;btn.textContent='Скопировано';btn.classList.add('done');
+      setTimeout(function(){btn.textContent=old;btn.classList.remove('done')},1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

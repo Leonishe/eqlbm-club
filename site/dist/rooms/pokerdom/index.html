@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PokerDom — EQLBM.CLUB</title>
+<meta name="description" content="PokerDom. Рублёвый рум для игроков из СНГ. С 1 августа 2026 запускается новая программа лояльности «Пять рыб» с рейкбэком до 70%.">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EQLBM.CLUB">
+<meta property="og:title" content="PokerDom — условия и регистрация">
+<meta property="og:description" content="PokerDom. Рублёвый рум для игроков из СНГ. С 1 августа 2026 запускается новая программа лояльности «Пять рыб» с рейкбэком до 70%.">
+<meta property="og:image" content="https://eqlbm.club/assets/og.png">
+<meta property="og:url" content="https://eqlbm.club/rooms/pokerdom/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#0a0906;
+  --panel:#12100e;
+  --panel-2:#171412;
+  --line:#2a2521;
+  --cream:#f0ead8;
+  --cream-dim:#9b948a;
+  --violet:#8b5cf6;
+  --violet-soft:#b39bfa;
+  --amber:#d9a441;
+  --rust:#b4644f;
+  --sp:clamp(1.1rem,3.2vw,2.2rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);color:var(--cream);
+  font-family:'Montserrat',system-ui,sans-serif;font-weight:300;
+  line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--sp)}
+
+/* ---------- header ---------- */
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(10,9,6,.92);backdrop-filter:blur(8px);z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.mark{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.16em;color:var(--cream)}
+.mark span{color:var(--violet)}
+.back{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+.back:hover,.back:focus-visible{color:var(--violet-soft)}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(2.6rem,7vw,5rem) 0 clamp(1.6rem,4vw,2.4rem)}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--violet);margin-bottom:1rem}
+.room-name{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,10vw,5.6rem);line-height:.94;letter-spacing:-.015em}
+.room-full{font-size:clamp(.86rem,2.4vw,1rem);color:var(--cream-dim);margin-top:.9rem;max-width:46ch}
+
+/* ---------- verdict strip (signature) ---------- */
+.verdict{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(2rem,5vw,3rem)}
+.verdict-inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr))}
+.v-cell{padding:1.35rem 1.15rem;border-right:1px solid var(--line)}
+.v-cell:last-child{border-right:none}
+.v-label{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:.55rem}
+.v-value{font-size:1.02rem;font-weight:500;line-height:1.35}
+.v-yes{color:var(--violet-soft)}
+.v-warn{color:var(--amber)}
+.v-no{color:var(--rust)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,3.4rem);padding:clamp(2.4rem,6vw,4rem) 0}
+@media(min-width:900px){.cols{grid-template-columns:1fr 336px;align-items:start}}
+
+/* ---------- data blocks ---------- */
+.block{margin-bottom:clamp(2.2rem,5vw,3.2rem)}
+.block-head{display:flex;align-items:baseline;gap:.85rem;margin-bottom:1.15rem}
+.block-head h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.72rem;letter-spacing:.005em}
+.checked{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.1em;color:var(--cream-dim);white-space:nowrap}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr;gap:.15rem;padding:.86rem 0;border-bottom:1px solid var(--line);transition:background .18s}
+@media(min-width:620px){.row{grid-template-columns:210px 1fr;gap:1.6rem;align-items:baseline}}
+.row:hover{background:var(--panel)}
+.k{font-family:'IBM Plex Mono',monospace;font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;color:var(--cream-dim);padding-top:.15rem}
+.val{font-size:.93rem}
+.val em{font-style:normal;color:var(--violet-soft)}
+
+/* ---------- honest callout ---------- */
+.callout{border-left:2px solid var(--amber);background:var(--panel);padding:1.3rem 1.4rem;margin:1.5rem 0}
+.callout--between{margin:0 0 clamp(2.2rem,5vw,3.2rem)}
+.callout .c-lead{color:var(--amber);font-size:1.02rem;font-weight:500;line-height:1.5;margin-bottom:.6rem}
+.callout p{font-size:.93rem;color:var(--cream)}
+.callout p + p{margin-top:.6rem;color:var(--cream-dim)}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;list-style:none;border-top:1px solid var(--line)}
+.steps li{counter-increment:s;position:relative;padding:.95rem 0 .95rem 2.5rem;border-bottom:1px solid var(--line);font-size:.92rem}
+.steps li::before{
+  content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1.02rem;
+  font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--violet);letter-spacing:.06em;
+}
+.steps li strong{font-weight:500;color:var(--cream)}
+.linkbox{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.7rem}
+.linkbox code{font-family:'IBM Plex Mono',monospace;font-size:.76rem;color:var(--violet-soft);background:var(--panel-2);border:1px solid var(--line);padding:.42rem .6rem;word-break:break-all}
+.copy{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim);background:none;border:1px solid var(--line);padding:.44rem .7rem;cursor:pointer;transition:color .2s,border-color .2s}
+.copy:hover,.copy:focus-visible{color:var(--violet-soft);border-color:var(--violet)}
+.copy.done{color:var(--violet);border-color:var(--violet)}
+button.cta{width:100%;border:none;cursor:pointer;font-family:'Montserrat',sans-serif}
+.steps a,.callout a{color:var(--violet-soft);text-decoration:none;border-bottom:1px solid rgba(139,92,246,.45);transition:color .2s,border-color .2s}
+.steps a:hover,.steps a:focus-visible,.callout a:hover,.callout a:focus-visible{color:var(--cream);border-bottom-color:var(--cream)}
+.steps li.key{background:var(--panel)}
+.steps li.key::before{color:var(--amber)}
+.step-note{display:block;margin-top:.3rem;font-size:.82rem;color:var(--amber)}
+
+/* ---------- sidebar ---------- */
+.side{position:sticky;top:86px}
+.card{background:var(--panel);border:1px solid var(--line);padding:1.5rem 1.4rem}
+.card h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.3rem;margin-bottom:.35rem}
+.card .sub{font-size:.82rem;color:var(--cream-dim);margin-bottom:1.25rem}
+.cta{
+  display:block;text-align:center;background:var(--violet);color:#0a0906;
+  font-family:'Montserrat',sans-serif;font-weight:600;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;
+  padding:.95rem 1rem;text-decoration:none;transition:background .2s,transform .2s;
+}
+.cta:hover,.cta:focus-visible{background:var(--violet-soft);transform:translateY(-1px)}
+.card .fine{font-size:.75rem;color:var(--cream-dim);margin-top:.95rem;line-height:1.55}
+.pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;color:var(--amber);border:1px solid var(--line);padding:.3rem .55rem;margin-top:1rem}
+
+/* ---------- footer ---------- */
+.foot{border-top:1px solid var(--line);padding:1.8rem 0 3rem;font-size:.76rem;color:var(--cream-dim)}
+.foot a{color:var(--cream-dim)}
+
+.fade{opacity:0;transform:translateY(12px);animation:up .7s cubic-bezier(.2,.7,.3,1) forwards}
+.fade:nth-child(2){animation-delay:.07s}
+.fade:nth-child(3){animation-delay:.14s}
+@keyframes up{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1;transform:none}*{transition:none!important}}
+
+/* ---------- список румов ---------- */
+.filter{display:flex;flex-wrap:wrap;gap:.5rem;margin:clamp(1.6rem,4vw,2.4rem) 0 1.6rem}
+.f-btn{
+  font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.11em;text-transform:uppercase;
+  color:var(--cream-dim);background:none;border:1px solid var(--line);padding:.5rem .85rem;cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.f-btn:hover,.f-btn:focus-visible{color:var(--violet-soft);border-color:var(--violet)}
+.f-btn.is-on{color:var(--ink);background:var(--violet);border-color:var(--violet)}
+
+.room-list{list-style:none;border-top:1px solid var(--line)}
+.room-item{border-bottom:1px solid var(--line)}
+.room-item a{
+  display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+  padding:1.25rem .3rem;text-decoration:none;color:inherit;transition:background .18s;
+}
+.room-item a:hover,.room-item a:focus-visible{background:var(--panel)}
+.ri-net{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.ri-name{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:400;line-height:1.15;margin:.15rem 0 .2rem}
+.ri-tag{font-size:.86rem;color:var(--cream-dim);max-width:52ch}
+.ri-side{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+@media(min-width:620px){.ri-side{align-items:flex-end}}
+.ri-track{font-family:'IBM Plex Mono',monospace;font-size:.64rem;letter-spacing:.09em;padding:.3rem .55rem;border:1px solid var(--line)}
+.ri-yes{color:var(--violet-soft);border-color:rgba(139,92,246,.4)}
+.ri-warn{color:var(--amber);border-color:rgba(217,164,65,.35)}
+.ri-no{color:var(--rust);border-color:rgba(180,100,79,.35)}
+.ri-go{font-family:'IBM Plex Mono',monospace;font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim)}
+.room-item a:hover .ri-go{color:var(--violet-soft)}
+.list-empty{color:var(--cream-dim);padding:2rem .3rem;font-size:.9rem}
+
+/* ---------- главная ---------- */
+.h-hero{padding:clamp(3.5rem,11vw,8rem) 0 clamp(2.5rem,6vw,4rem)}
+.h-thesis{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2.4rem,7.5vw,5rem);line-height:1.02;letter-spacing:-.015em;max-width:15ch}
+.h-sub{font-size:clamp(.95rem,2.4vw,1.12rem);color:var(--cream-dim);margin-top:1.4rem;max-width:46ch}
+.h-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:2.2rem}
+.cta-inline{display:inline-block;width:auto;padding:.95rem 2rem}
+.h-quiet{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s}
+.h-quiet:hover,.h-quiet:focus-visible{color:var(--violet-soft)}
+
+.h-band{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(2.8rem,7vw,5rem) 0}
+.h-sec{padding:clamp(2.8rem,7vw,5rem) 0}
+.h-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(1.9rem,4.5vw,2.7rem);letter-spacing:.005em}
+.h-lead{color:var(--violet-soft);font-size:clamp(1.1rem,3vw,1.5rem);font-weight:500;margin-top:1rem;max-width:24ch;line-height:1.3}
+.h-body{color:var(--cream-dim);font-size:.95rem;margin-top:1rem;max-width:62ch}
+
+.ladder{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(2rem,5vw,3rem)}
+@media(min-width:820px){.ladder{grid-template-columns:repeat(3,1fr)}}
+.rung{background:var(--ink);padding:1.7rem 1.5rem;display:flex;flex-direction:column}
+.rung-n{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.16em;color:var(--violet)}
+.rung-t{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.6rem;margin:.5rem 0 .6rem}
+.rung-x{font-size:.9rem;color:var(--cream-dim);flex:1}
+.rung-p{font-family:'IBM Plex Mono',monospace;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:1.1rem 0 .7rem}
+.rung-a{font-size:.82rem;color:var(--violet-soft);text-decoration:none;transition:color .2s}
+.rung-a:hover,.rung-a:focus-visible{color:var(--cream)}
+
+.vs{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(1.8rem,4vw,2.6rem)}
+@media(min-width:700px){.vs{grid-template-columns:1fr 1fr}}
+.vs-col{background:var(--ink);padding:1.6rem 1.5rem}
+.vs-head{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1.1rem}
+.vs-no .vs-head{color:var(--rust)}
+.vs-yes .vs-head{color:var(--violet-soft)}
+.vs-col ul{list-style:none}
+.vs-col li{font-size:.9rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.vs-col li:last-child{border-bottom:none}
+.vs-no li{color:var(--cream-dim)}
+
+.room-strip{display:flex;flex-wrap:wrap;gap:.5rem;margin:clamp(1.8rem,4vw,2.4rem) 0}
+.room-strip a{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--cream-dim);border:1px solid var(--line);padding:.5rem .8rem;text-decoration:none;transition:color .2s,border-color .2s}
+.room-strip a:hover,.room-strip a:focus-visible{color:var(--violet-soft);border-color:var(--violet)}
+
+.h-about{display:grid;grid-template-columns:1fr;gap:clamp(2rem,5vw,3rem);align-items:center}
+@media(min-width:880px){.h-about{grid-template-columns:1.15fr 1fr}}
+.ab-text{max-width:62ch}
+
+.ab-slider{border:1px solid var(--line);background:var(--panel)}
+.sl-frame{position:relative;aspect-ratio:4/3;overflow:hidden}
+.sl-slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;transition:opacity .6s ease}
+.sl-slide.is-on{opacity:1}
+.sl-slide img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.sl-slide .ph{border:1px dashed var(--line);width:100%}
+.sl-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 1rem;border-top:1px solid var(--line)}
+.sl-cap{font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+.sl-dots{display:flex;gap:.4rem}
+.sl-dot{width:7px;height:7px;padding:0;border:1px solid var(--cream-dim);background:none;cursor:pointer;transition:background .25s,border-color .25s}
+.sl-dot.is-on{background:var(--violet);border-color:var(--violet)}
+.sl-dot:hover,.sl-dot:focus-visible{border-color:var(--violet-soft)}
+.ph{border:1px dashed var(--line);color:var(--cream-dim);font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-align:center;padding:3.5rem 1rem;line-height:1.9}
+.ph span{color:var(--line);font-size:.63rem}
+
+
+.strip-lead{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cream-dim);margin-top:clamp(1.6rem,4vw,2.2rem)}
+.strip-lead + .room-strip{margin-top:.9rem}
+
+.ab-cta{margin-top:1.6rem}
+
+/* ---------- клуб ---------- */
+.tier-price{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--amber);margin-top:.7rem}
+.vs-tier{color:var(--violet-soft)}
+.ticks{list-style:none;margin-top:1.2rem}
+.ticks li{position:relative;padding:.55rem 0 .55rem 1.4rem;font-size:.92rem;border-bottom:1px solid var(--line)}
+.ticks li:last-child{border-bottom:none}
+.ticks li::before{content:"—";position:absolute;left:0;color:var(--violet)}
+.h-band .cta-inline,.h-sec > .cta-inline{margin-top:1.8rem}
+
+.cta-ghost{background:none;color:var(--violet-soft);border:1px solid var(--violet)}
+.cta-ghost:hover,.cta-ghost:focus-visible{background:none;color:var(--cream);border-color:var(--cream)}
+.btn-pair{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn-pair .cta-inline{margin-top:0}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/rooms/">← Все румы</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow fade">Рум для СНГ</div>
+  <h1 class="room-name fade">PokerDom</h1>
+  <p class="room-full fade">PokerDom. Рублёвый рум для игроков из СНГ. С 1 августа 2026 запускается новая программа лояльности «Пять рыб» с рейкбэком до 70%.</p>
+</section>
+
+<section class="verdict">
+  <div class="wrap">
+    <div class="verdict-inner">      <div class="v-cell">
+        <div class="v-label">Рейкбэк</div>
+        <div class="v-value v-yes">До 70%</div>
+      </div>      <div class="v-cell">
+        <div class="v-label">Валюта</div>
+        <div class="v-value v-yes">Рубль</div>
+      </div>      <div class="v-cell">
+        <div class="v-label">Трекеры</div>
+        <div class="v-value v-warn">Запрещены, есть свой HUD</div>
+      </div>      <div class="v-cell">
+        <div class="v-label">KYC</div>
+        <div class="v-value v-warn">Перед первым выводом</div>
+      </div>    </div>
+  </div>
+</section>
+
+<div class="wrap cols">
+  <main>    <div class="block">
+      <div class="block-head"><h2>Доступность</h2></div>
+      <div class="rows">        <div class="row"><div class="k">Аудитория</div><div class="val">Игроки из СНГ, основная валюта — рубль</div></div>        <div class="row"><div class="k">Регистрация</div><div class="val">На сайте или в приложении по ссылке</div></div>        <div class="row"><div class="k">Платформы</div><div class="val">Windows, macOS, мобильные приложения, игра через сайт</div></div>        <div class="row"><div class="k">Трекеры</div><div class="val">Поддержки стороннего софта нет. В клиенте есть встроенный HUD</div></div>      </div>
+    </div>    <div class="block">
+      <div class="block-head"><h2>Депозит и бонусы</h2><span class="checked">проверено 28.07.2026</span></div>
+      <div class="rows">        <div class="row"><div class="k">Бонус</div><div class="val">100% до ₽50 000, минимальный депозит от ₽1 000</div></div>        <div class="row"><div class="k">Начисление</div><div class="val">Долями по 25%: на каждый рубль бонуса нужно набить 4 рубля рейка</div></div>        <div class="row"><div class="k">Сроки</div><div class="val">Активация 30 дней после регистрации, отыгрыш до 100 дней</div></div>        <div class="row"><div class="k">Важно</div><div class="val">В кассе выбирать именно покерный бонус, а не бонус казино или ставок</div></div>      </div>
+    </div>    <div class="callout callout--between">
+      <p class="c-lead">Уровень нужно подтверждать каждый месяц, иначе он падает.</p>
+      <p>Для удержания уровня нужно набирать половину очков от стоимости перехода. А при 180 днях без активности все накопленные баллы сгорают полностью.</p>
+    </div>    <div class="block">
+      <div class="block-head"><h2>Программа лояльности «Пять рыб»</h2><span class="checked">проверено 28.07.2026</span></div>
+      <div class="rows">        <div class="row"><div class="k">Механика</div><div class="val">1 балл за 1 рубль рейка. Пять уровней, чем выше — тем выгоднее курс обмена баллов</div></div>        <div class="row"><div class="k">Малёк</div><div class="val">До 12% — уровень по умолчанию</div></div>        <div class="row"><div class="k">Окунь</div><div class="val">До 22% — 25 000 баллов в месяц</div></div>        <div class="row"><div class="k">Язь</div><div class="val">До 32% — 75 000 в месяц</div></div>        <div class="row"><div class="k">Щука</div><div class="val">До 43% — 250 000 в месяц</div></div>        <div class="row"><div class="k">Таймень</div><div class="val">До 70% — 1 500 000 за квартал</div></div>        <div class="row"><div class="k">Фрироллы</div><div class="val">С уровня «Окунь» и выше, старт с сентября</div></div>      </div>
+    </div>    <div class="block">
+      <div class="block-head"><h2>Кэшауты</h2><span class="checked">проверено 28.07.2026</span></div>
+      <div class="rows">        <div class="row"><div class="k">Комиссия</div><div class="val">Рум удерживает небольшую комиссию</div></div>        <div class="row"><div class="k">KYC</div><div class="val">Требуется перед первым выводом</div></div>      </div>
+    </div>
+    <div class="block">
+      <div class="block-head"><h2>Как зарегистрироваться</h2></div>
+      <ol class="steps">        <li>Возьми чистый браузер, которым не пользуешься каждый день — Edge, Chrome, Mozilla или Opera        </li>        <li>Скопируй ссылку и вставь её в чистый браузер — регистрируйся именно по ней          <span class="linkbox"><code id="reflink">https://eqlbm.club/go/pokerdom</code><button class="copy" type="button" data-copy="#reflink">Копировать</button></span>        </li>        <li>Зарегистрируйся через email или номер телефона, к которому есть постоянный доступ        </li>        <li>Укажи промокод. Если он подтянулся автоматически — ничего не меняй          <span class="linkbox"><code id="promocode">p137vip</code><button class="copy" type="button" data-copy="#promocode">Копировать</button></span>        </li>        <li>Войди в аккаунт и открой раздел «Покер»        </li>        <li class="key"><strong>Пришли мне ник и почту</strong>, с которой зарегистрирован аккаунт — <a href="https://t.me/leonishe" target="_blank" rel="noopener">напиши в телеграм</a>          <span class="step-note">Без этого шага аккаунт не привязывается. Условия по нему не начнут действовать.</span>        </li>        <li>Пройди верификацию до первого вывода        </li>      </ol>
+    </div>
+
+  </main>
+
+  <aside class="side">
+    <div class="card">
+      <h3>Регистрация в PokerDom</h3>
+      <p class="sub">Windows, macOS, мобильные, веб</p>
+      <button class="cta" type="button" data-copy="#reflink">Скопировать ссылку</button>
+      <p class="fine">Вставь её в чистый браузер, зарегистрируйся и пришли мне ник.</p>    </div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <div class="wrap">Условия румов меняются. Даты проверки указаны у каждого блока — актуальное всегда на сайте рума.</div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var t=document.querySelector(btn.dataset.copy).textContent.trim();
+    navigator.clipboard.writeText(t).then(function(){
+      var old=btn.textContent;btn.textContent='Скопировано';btn.classList.add('done');
+      setTimeout(function(){btn.textContent=old;btn.classList.remove('done')},1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

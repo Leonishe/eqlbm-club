@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — {{ site.brand }}</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/">← На главную</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow fade">404</div>
+  <h1 class="room-name fade">Такой страницы нет</h1>
+  <p class="room-full fade">Возможно, ссылка старая — условия румов и адреса меняются. Актуальный список всегда здесь.</p>
+  <div class="h-actions fade">
+    <div class="btn-pair">
+      <a class="cta cta-inline" href="/rooms/">Все румы</a>
+      <a class="cta cta-inline cta-ghost" href="{{ site.telegram }}" target="_blank" rel="noopener">Написать в телеграм</a>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">{{ site.footer_note }}</div>
+</footer>
+
+</body>
+</html>

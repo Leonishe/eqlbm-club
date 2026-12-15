@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.brand }} — {{ site.thesis }}</title>
+<meta name="description" content="{{ home.hero.sub }}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ site.domain }}/assets/og.png">
+<meta property="og:url" content="{{ site.domain }}{{ og_path }}">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/rooms/">Румы</a>
+  </div>
+</header>
+
+<section class="wrap h-hero">
+  <h1 class="h-thesis fade">{{ site.thesis }}</h1>
+  <p class="h-sub fade">{{ home.hero.sub }}</p>
+  <div class="h-actions fade">
+    <div class="btn-pair">
+      <a class="cta cta-inline" href="{{ home.hero.cta_url }}">{{ home.hero.cta }}</a>
+      <a class="cta cta-inline cta-ghost" href="{{ site.telegram }}" target="_blank" rel="noopener">Написать в телеграм</a>
+    </div>
+    <a class="h-quiet" href="#ladder">{{ home.hero.link }} ↓</a>
+  </div>
+</section>
+
+<section class="h-band" id="ladder">
+  <div class="wrap">
+    <h2 class="h-title">{{ home.ladder.title }}</h2>
+    <p class="h-lead">{{ home.ladder.lead }}</p>
+    <p class="h-body">{{ home.ladder.body }}</p>
+
+    <div class="ladder">
+      {% for s in home.ladder.steps %}
+      <div class="rung">
+        <div class="rung-n">{{ s.n }}</div>
+        <h3 class="rung-t">{{ s.title }}</h3>
+        <p class="rung-x">{{ s.text }}</p>
+        <div class="rung-p">{{ s.price }}</div>
+        <a class="rung-a" href="{{ s.url }}">{{ s.url_text }} →</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap h-sec">
+  <h2 class="h-title">{{ home.fund.title }}</h2>
+  <p class="h-body">{{ home.fund.lead }}</p>
+  <div class="vs">
+    {% for c in home.fund.cols %}
+    <div class="vs-col vs-{{ c.tone }}">
+      <div class="vs-head">{{ c.head }}</div>
+      <ul>
+        {% for r in c.rows %}<li>{{ r }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="h-band">
+  <div class="wrap">
+    <h2 class="h-title">{{ home.rooms_block.title }}</h2>
+    <p class="h-body">{{ home.rooms_block.text }}</p>
+    {% if home.rooms_block.strip_lead %}<p class="strip-lead">{{ home.rooms_block.strip_lead }}</p>{% endif %}
+    <div class="room-strip">
+      {% for r in rooms %}<a href="/rooms/{{ r.slug }}/">{{ r.name }}</a>{% endfor %}
+    </div>
+    <a class="cta cta-inline" href="{{ home.rooms_block.cta_url }}">{{ home.rooms_block.cta }}</a>
+  </div>
+</section>
+
+<section class="wrap h-sec h-about">
+  <div class="ab-text">
+    <h2 class="h-title">{{ home.about.title }}</h2>
+    <p class="h-body">{{ home.about.text }}</p>
+    <a class="cta cta-inline ab-cta" href="{{ site.telegram }}" target="_blank" rel="noopener">{{ home.about.cta }}</a>
+  </div>
+
+  <div class="ab-slider" data-interval="5000">
+    <div class="sl-frame">
+      {% for m in home.about.media %}
+      <figure class="sl-slide{% if loop.first %} is-on{% endif %}">
+        {% if m.file %}
+        <img src="{{ m.file }}" alt="{{ m.caption }}">
+        {% else %}
+        <div class="ph">{{ m.caption }}<br><span>{{ m.hint }}</span></div>
+        {% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="sl-bar">
+      <div class="sl-cap">{{ home.about.media[0].caption }}</div>
+      <div class="sl-dots">
+        {% for m in home.about.media %}
+        <button class="sl-dot{% if loop.first %} is-on{% endif %}" type="button"
+                data-i="{{ loop.index0 }}" data-cap="{{ m.caption }}"
+                aria-label="{{ m.caption }}"></button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">{{ site.footer_note }}</div>
+</footer>
+
+<script>
+document.querySelectorAll('.ab-slider').forEach(function(sl){
+  var slides = sl.querySelectorAll('.sl-slide');
+  var dots   = sl.querySelectorAll('.sl-dot');
+  var cap    = sl.querySelector('.sl-cap');
+  if (slides.length < 2) return;
+  var i = 0, timer = null;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function(s, k){ s.classList.toggle('is-on', k === i); });
+    dots.forEach(function(d, k){ d.classList.toggle('is-on', k === i); });
+    if (cap && dots[i]) cap.textContent = dots[i].dataset.cap;
+  }
+  function play(){
+    if (still) return;
+    stop();
+    timer = setInterval(function(){ show(i + 1); }, parseInt(sl.dataset.interval, 10) || 5000);
+  }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+
+  dots.forEach(function(d){
+    d.addEventListener('click', function(){ show(parseInt(d.dataset.i, 10)); play(); });
+  });
+  // на скриншоты хочется смотреть дольше — на наведении листание замирает
+  sl.addEventListener('mouseenter', stop);
+  sl.addEventListener('mouseleave', play);
+  sl.addEventListener('focusin', stop);
+  sl.addEventListener('focusout', play);
+  play();
+});
+</script>
+</body>
+</html>

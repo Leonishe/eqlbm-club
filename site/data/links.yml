@@ -1,0 +1,92 @@
+# ССЫЛКИ И ПРОМОКОДЫ — ВСЕ РУМЫ
+#
+# Единственный файл, который нужно править при смене партнёра.
+# Больше нигде ссылки и коды не хранятся.
+#
+# checked — дата, когда ссылка подтверждена.
+#           Нет отметки — на странице рума висит плашка «ссылка не подтверждена».
+# url  — партнёрская ссылка рума
+# code — промокод. Если у рума кода нет, оставь пустым:
+#        шаг «укажи промокод» тогда исчезнет со страницы сам.
+#
+# После правки: двойной клик по build.bat
+
+rooms:
+
+  # --- WPN ---
+
+  acr:
+    checked: 29.07.2026
+    url: https://go.wpnaffiliates.com/visit/?bta=236872&brand=americascardroom
+    code: YellowDuck
+
+  truepoker:
+    checked: 29.07.2026
+    url: https://go.wpnaffiliates.com/visit/?bta=236872&brand=truepoker
+    code:
+
+  blackchip:
+    checked: 29.07.2026
+    url: https://go.wpnaffiliates.com/visit/?bta=236872&brand=blackchippoker
+    code: YellowDuck
+
+  yapoker:
+    checked: 29.07.2026
+    url: https://go.wpnaffiliates.com/visit/?bta=236872&brand=yapoker
+    code: YellowDuck
+
+  pokerking:
+    checked: 29.07.2026
+    url: https://record.pokerkingpartners.com/_BFOu88sDH2qVAv0U_Fv2nWNd7ZgqdRLk/12/
+    code:
+
+  # --- Chico ---
+
+  betonline:
+    checked: 29.07.2026
+    url: https://record.betonlineaffiliates.ag/_9SwMi7kVNw-IPOZC7y3OxGNd7ZgqdRLk/1/
+    code:
+
+  sportsbetting:
+    checked: 29.07.2026
+    url: https://record.sportsbettingaffiliates.ag/_9SwMi7kVNw_33Xt4L8anJGNd7ZgqdRLk/1/
+    code:
+
+  tigergaming:
+    checked: 29.07.2026
+    url: https://record.tigergamingaffiliates.com/_9SwMi7kVNw9ktls0fQQZgWNd7ZgqdRLk/1/
+    code:
+
+  # --- остальные сети ---
+
+  champion:
+    checked: 29.07.2026
+    url: https://online.championpoker.com/promoRedirect?key=ej0xMzUyNzU4NyZsPTEzNTI0MzE2JnA9NDIyNQ%3D%3D
+    code:
+
+  coinpoker:
+    url: https://record.coinpokeraffiliates.com/_jFI1RIr74U9fWQTENI37dGNd7ZgqdRLk/1/
+    code: EQLBM
+
+  # У Nexa партнёрской ссылки нет — это прямая загрузка клиента.
+  # Привязка держится ТОЛЬКО на коде, ссылка её не несёт.
+  nexa:
+    checked: 29.07.2026
+    url: https://downloads.nexapoker.com/latest/NEXAPOKER.exe
+    code: pokerducks
+
+  rptbet:
+    checked: 29.07.2026
+    url: https://rptbet.partner.alanbase.com/registration?ref=242
+    code: EQLBM
+
+  bcpoker:
+    url: https://bc.poker/a/pb137vp
+    code:
+
+  # Домен-зеркало, такие адреса со временем перестают работать.
+  # Если ссылка отвалится — возьми свежую в партнёрке PokerDom.
+  pokerdom:
+    checked: 29.07.2026
+    url: https://pdlinktwenty.xyz/click/69b814e96bcc637a9b437ca2/4746/17140/subaccount?promocode=p137vip
+    code: p137vip

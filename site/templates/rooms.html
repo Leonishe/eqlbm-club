@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Румы — {{ site.brand }}</title>
+<meta name="description" content="{{ site.thesis }}">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ og_title }}">
+<meta property="og:description" content="{{ og_desc }}">
+<meta property="og:image" content="{{ site.domain }}/assets/og.png">
+<meta property="og:url" content="{{ site.domain }}{{ og_path }}">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="mark">EQLBM<span>.</span>CLUB</div>
+    <a class="back" href="/">← На главную</a>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div class="eyebrow fade">{{ rooms | length }} румов</div>
+  <h1 class="room-name fade">Румы</h1>
+  <p class="room-full fade">Рум выбирается не по размеру бонуса, а по тому, разрешён ли в нём твой софт и на каких условиях оттуда выходят деньги. Ниже — то и другое по каждому.</p>
+</section>
+
+<div class="wrap">
+  <div class="filter" role="group" aria-label="Фильтр по трекерам">
+    <button class="f-btn is-on" type="button" data-filter="all">Все</button>
+    <button class="f-btn" type="button" data-filter="yes">Трекеры разрешены</button>
+    <button class="f-btn" type="button" data-filter="warn">Свой HUD в клиенте</button>
+    <button class="f-btn" type="button" data-filter="no">Без статистики</button>
+  </div>
+
+  <ul class="room-list">
+    {% for r in rooms %}
+    <li class="room-item" data-tracker="{{ r.tracker_tone }}">
+      <a href="/rooms/{{ r.slug }}/">
+        <div class="ri-main">
+          <div class="ri-net">{{ r.network }}</div>
+          <div class="ri-name">{{ r.name }}</div>
+          <div class="ri-tag">{{ r.tagline }}</div>
+        </div>
+        <div class="ri-side">
+          <span class="ri-track ri-{{ r.tracker_tone }}">{{ r.tracker_value }}</span>
+          <span class="ri-go">Открыть →</span>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <p class="list-empty" hidden>В этой категории румов нет.</p>
+</div>
+
+<footer class="foot">
+  <div class="wrap">{{ site.footer_note }}</div>
+</footer>
+
+<script>
+var btns = document.querySelectorAll('.f-btn');
+var items = document.querySelectorAll('.room-item');
+var empty = document.querySelector('.list-empty');
+btns.forEach(function(b){
+  b.addEventListener('click', function(){
+    btns.forEach(function(x){ x.classList.remove('is-on'); });
+    b.classList.add('is-on');
+    var f = b.dataset.filter, shown = 0;
+    items.forEach(function(it){
+      var ok = (f === 'all' || it.dataset.tracker === f);
+      it.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown > 0;
+  });
+});
+</script>
+</body>
+</html>
