@@ -603,6 +603,10 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
 .mo-total{display:flex;flex-direction:column;align-items:center;gap:.55rem}
 .mo-total b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:3.2rem;line-height:1;color:var(--violet-soft)}
 .mo-total span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.mo-big{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.6rem;padding:1.8rem 1.5rem}
+.mo-big b{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:4.2rem;line-height:1;color:var(--cream)}
+.mo-big span{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+.mo-list li{display:block!important;font-size:1.05rem;color:var(--cream);padding:.85rem 0}
 .mo-next{font-size:.95rem;color:var(--cream-dim)}
 .mo-next strong{font-weight:500;color:var(--amber)}
 
@@ -655,29 +659,21 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
 
 <section class="h-sec month" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow rv">Октябрь 2026</p>
-    <h2 class="h-title rv">Первый месяц клуба</h2>
-    <p class="h-body rv">Работаем в Wizard префлоп и постфлоп, разбираем PKO и ICM-споты.</p>
+    <h2 class="h-title rv">Что ты получаешь каждый месяц</h2>
     <div class="mo-grid rv">
-      <div class="mo-col">
-        <div class="mo-head">Уже сделано</div>
-        <ul>
-          <li><b>10</b><span>тренировок</span></li>
-          <li><b>6</b><span>разобранных баз</span></li>
-          <li><b>2</b><span>разобранных дипрана</span></li>
-          <li><b>2</b><span>созвона по разбору раздач</span></li>
-        </ul>
+      <div class="mo-col mo-big">
+        <b>12</b><span>тренировок в месяц</span>
       </div>
       <div class="mo-col">
-        <div class="mo-head">До конца октября</div>
-        <ul>
-          <li><b>+6</b><span>созвонов с разборами в ICM</span></li>
-          <li><b>+1</b><span>тематическая тренировка по PKO</span></li>
-          <li><b>~2</b><span>созвона работы в Wizard</span></li>
+        <div class="mo-head">Что входит</div>
+        <ul class="mo-list">
+          <li>Разборы баз</li>
+          <li>Разборы дипранов</li>
+          <li>Тематические тренировки</li>
         </ul>
       </div>
       <div class="mo-foot">
-        <div class="mo-total"><b>~40</b><span>часов за первый месяц</span></div>
+        <div class="mo-total"><b>80+</b><span>часов тренировок проведено за 3 месяца</span></div>
       </div>
     </div>
   </div>
@@ -726,12 +722,10 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
   <div class="tiers is-solo">
     <div class="tier rv">
       <div class="tier-head">
-        <div class="tier-badge">Третий набор</div>
         <div class="tier-nm">EQUILIBRIUM</div>
-        <div class="tier-promo" id="e-promo">Black Friday · до 30 ноября</div>
-        <div class="tier-pr"><s class="old-pr" id="e-old">$500</s><b id="e-mo">$349</b></div>
+        <div class="tier-pr"><b id="e-mo">$349</b></div>
         <div class="price-total" id="e-total">в месяц</div>
-        <div class="tier-status is-open" id="e-status">Набор открыт до 30 ноября</div>
+        <div class="tier-status is-open" id="e-status">Набор открыт</div>
       </div>
       <ul class="ticks">
         <li>Групповые тренировки</li>
@@ -749,7 +743,7 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
   <div class="fine rv">
     <details>
       <summary>Подробнее о наборе</summary>
-      <p id="e-about">Третий набор открыт до 30 ноября. Напиши мне в телеграм — расскажу детали и как оплатить.</p>
+      <p id="e-about">Напиши мне в телеграм — расскажу детали и как оплатить.</p>
     </details>
     <details>
       <summary>Возврат денег</summary>
@@ -820,18 +814,7 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
 })();
 </script><script>
 (function(){
-  /* Black Friday: $349 вместо $500 до 30.11.2026 включительно (МСК), потом цена возвращается сама */
-  var FULL = 500, SALE = 349;
-  var SALE_END = Date.UTC(2026, 10, 30, 21, 0); // 01.12.2026 00:00 МСК
-  var sale = Date.now() < SALE_END;
-  var base = sale ? SALE : FULL;
-  var oldEl = document.getElementById('e-old');
-  var promoEl = document.getElementById('e-promo');
-  if (!sale) {
-    if (oldEl) oldEl.classList.add('is-hidden');
-    if (promoEl) promoEl.classList.add('is-hidden');
-    document.getElementById('e-mo').textContent = '$' + FULL;
-  }
+  var base = 349;
   var box = document.getElementById('periods');
   if (!box) return;
   var btns = box.querySelectorAll('button');
@@ -840,7 +823,6 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
     btns.forEach(function(b){ b.classList.toggle('is-on', b.dataset.p === String(months)); });
     var mo = Math.round(base * (1 - off / 100));
     document.getElementById('e-mo').textContent = money(mo);
-    if (sale && oldEl) oldEl.textContent = money(Math.round(FULL * (1 - off / 100)));
     var total = document.getElementById('e-total');
     var word = months === 1 ? 'месяц' : (months < 5 ? 'месяца' : 'месяцев');
     total.textContent = months === 1
@@ -852,23 +834,6 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
   });
 })();
 </script>
-<script>
-(function(){
-  /* Третий набор открыт до 30.11 включительно (МСК), с 01.12 — закрыт */
-  var CLOSE = Date.UTC(2026, 10, 30, 21, 0);  // 01.12.2026 00:00 МСК
-  var st = Date.now() < CLOSE ? 'open' : 'closed';
-  var T = {
-    open:   {s:'Набор открыт до 30 ноября', c:'Записаться в набор',
-             d:'Третий набор открыт до 30 ноября. Напиши мне в телеграм — расскажу детали и как оплатить.', h:'Записаться в набор'},
-    closed: {s:'Набор закрыт', c:'Узнать о следующем наборе',
-             d:'Третий набор закрыт. Напиши мне, чтобы узнать о следующем.', h:'Набор в клуб'}
-  }[st];
-  var el;
-  if ((el = document.getElementById('e-status'))) { el.textContent = T.s; el.className = 'tier-status is-' + st; }
-  if ((el = document.getElementById('e-cta'))) el.textContent = T.c;
-  if ((el = document.getElementById('e-about'))) el.textContent = T.d;
-  if ((el = document.getElementById('hero-cta'))) el.textContent = T.h;
-})();
-</script>
+
 </body>
 </html>
