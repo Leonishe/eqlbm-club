@@ -62,6 +62,9 @@ body{
 .nav a{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;transition:color .2s;white-space:nowrap}
 .nav a:hover,.nav a:focus-visible{color:var(--violet-soft)}
 .nav a.is-here{color:var(--cream)}
+.nav a.nav-rooms{color:var(--ink);background:var(--violet);padding:.5rem .95rem;border-radius:6px;font-weight:500;box-shadow:0 0 18px rgba(139,92,246,.45)}
+.nav a.nav-rooms:hover,.nav a.nav-rooms:focus-visible{color:var(--ink);background:var(--violet-soft)}
+@media(max-width:619px){.nav a.nav-rooms{padding:.42rem .7rem}}
 @media(max-width:619px){.nav{gap:.85rem}.nav a{font-size:.68rem;letter-spacing:.1em}}
 
 /* ---------- кнопка в карточке лестницы ---------- */
@@ -628,6 +631,29 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
 .deck-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.2rem}
 .deck-title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(1.6rem,4vw,2.1rem);color:var(--cream);line-height:1.1}
 .deck-sub{font-size:.92rem;color:var(--cream-dim);margin-top:.5rem;max-width:56ch}
+
+/* ---------- вариант A ---------- */
+.h-sub{max-width:52ch;margin-top:1.2rem;color:var(--cream-dim);font-size:clamp(1rem,2vw,1.15rem);line-height:1.55}
+.h-open{display:inline-block;margin-top:1.1rem;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-soft)}
+.h-open::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--violet);margin-right:.55rem;vertical-align:1px;box-shadow:0 0 10px var(--violet)}
+@media(min-width:700px){.fit .vs{grid-template-columns:1fr 1fr}}
+.flow{list-style:none;counter-reset:f;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-top:2rem}
+.flow li{counter-increment:f;background:var(--ink);padding:1.5rem 1.4rem}
+.flow li::before{content:'0' counter(f);display:block;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.16em;color:var(--violet-soft);margin-bottom:.7rem}
+.flow b{display:block;font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.3rem;color:var(--cream);margin-bottom:.4rem}
+.flow span{font-size:.89rem;color:var(--cream-dim)}
+.sched{margin-top:clamp(2rem,4vw,2.6rem);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.sched-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.6rem;padding:1.2rem 1.5rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.sched-top h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:1.45rem;margin:0}
+.sched-top span{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+.sched-wk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line)}
+.sched-wk div{background:var(--ink);padding:1.1rem 1.3rem}
+.sched-wk h4{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--violet-soft);margin:0 0 .6rem}
+.sched-wk p{font-size:.84rem;color:var(--cream-dim);margin:.3rem 0;line-height:1.4}
+.sched-wk p i{font-style:normal;color:var(--cream);font-variant-numeric:tabular-nums;margin-right:.45rem}
+.sched-wk p.hl{color:var(--cream)}
+.next{max-width:46rem;margin:clamp(2.4rem,5vw,3.4rem) auto 0;text-align:center}
+.next p{color:var(--cream-dim);font-size:1rem;line-height:1.6;margin:.8rem 0 1.6rem}
 </style>
 <script>document.documentElement.className+=" js"</script>
 </head>
@@ -637,21 +663,22 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
   <div class="wrap">
     <a class="mark" href="/">EQLBM<span>.</span>CLUB</a>
     <nav class="nav">
-      <a href="/rooms/">Румы</a>
-      <a href="/club/">Клуб</a>
+      <a class="nav-rooms" href="/rooms/">Румы · рейкбэк</a>
     </nav>
   </div>
 </header>
 
 <section class="wrap h-hero">
   <img class="h-mark" src="/assets/mark.png" alt="" aria-hidden="true">
-  <p class="eyebrow fade">Покерное комьюнити · MTT</p>
+  <p class="eyebrow fade">Покерное комьюнити для MTT-регов</p>
   <h1 class="h-thesis fade">Безопасное пространство для развития покерной карьеры</h1>
+  <p class="h-sub fade">12 тренировок в месяц, разбор твоей базы на старте и личный план развития за $349 в месяц.</p>
   <div class="h-actions fade">
     <div class="btn-pair">
       <a class="cta cta-inline" id="hero-cta" href="#tariffs">Записаться в набор</a>
       <a class="cta cta-inline cta-ghost" href="#inside">Что внутри</a>
     </div>
+    <span class="h-open">Набор открыт</span>
   </div>
 </section>
 
@@ -661,52 +688,131 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
   </div>
 </section>
 
-<section class="wrap h-sec" id="inside">
-  <h2 class="h-title rv">Что ты получаешь</h2>
-  <div class="gets">
-    <div class="get rv">
-      <h3>Тренировки</h3>
-      <p>Регулярные живые тренировки с разбором игры и отдельные тренировки по темам. Цели, челленджи, мазы внутри клуба — всё как мы любим.</p>
+<section class="wrap h-sec fit">
+  <h2 class="h-title rv">Для кого клуб</h2>
+  <div class="vs">
+    <div class="vs-col vs-yes rv">
+      <div class="vs-head">Подойдёт, если</div>
+      <ul>
+        <li>Играешь MTT на себя, без фонда и бэкинга</li>
+        <li>Твой ABI — от $15 до $70</li>
+        <li>Упёрся в лимит и не понимаешь, что исправлять</li>
+        <li>Разбираешь раздачи один, и показать их некому</li>
+        <li>Готов работать над игрой по плану</li>
+      </ul>
     </div>
-    <div class="get rv">
-      <h3>Работа над игрой</h3>
-      <p>Закрытые стримы работы над игрой и разборы финальных столов. Разборы ресерчей поля. Разборы стилей игры регов и фишей.</p>
-    </div>
-    <div class="get rv">
-      <h3>Библиотека</h3>
-      <p>Материалы и записи всех тренировок. Доступ открыт всё время, пока действует подписка.</p>
+    <div class="vs-col vs-no rv">
+      <div class="vs-head">Не подойдёт, если</div>
+      <ul>
+        <li>Только начинаешь играть в покер</li>
+        <li>Ищешь бэкинг или фонд</li>
+        <li>Ждёшь гарантий профита</li>
+        <li>Приходишь спорить ради спора</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="h-band month">
+<section class="h-band">
   <div class="wrap">
-    <h2 class="h-title rv">Что ты получаешь каждый месяц</h2>
-    <div class="mo-grid rv">
-      <div class="mo-col mo-big">
-        <b>12</b><span>тренировок в месяц</span>
+    <h2 class="h-title rv">Как проходит первый месяц</h2>
+    <ol class="flow rv">
+      <li><b>Знакомство</b><span>Обсуждаем твои цели в покере и что нужно, чтобы к ним прийти.</span></li>
+      <li><b>Разбор базы</b><span>Смотрим твою базу и находим споты, где ты теряешь больше всего.</span></li>
+      <li><b>Личный план</b><span>Расписываем по месяцам, над чем ты работаешь.</span></li>
+      <li><b>Тренировки</b><span>12 тренировок в месяц по расписанию, записи остаются в библиотеке.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap h-sec month" id="inside">
+  <h2 class="h-title rv">Что ты получаешь каждый месяц</h2>
+  <div class="mo-grid rv">
+    <div class="mo-col mo-big">
+      <b>12</b><span>тренировок в месяц</span>
+    </div>
+    <div class="mo-col">
+      <div class="mo-head">Что входит</div>
+      <ul class="mo-list">
+        <li>Разборы баз</li>
+        <li>Разборы дипранов</li>
+        <li>Тематические тренировки</li>
+      </ul>
+    </div>
+    <div class="mo-foot">
+      <div class="mo-total"><b>80+</b><span>часов тренировок за первые 3 месяца</span></div>
+    </div>
+  </div>
+
+  <div class="sched rv">
+    <div class="sched-top"><h3>Расписание декабря</h3><span>17 тренировок · все в 15:00 МСК</span></div>
+    <div class="sched-wk"><div><h4>1–4 декабря</h4><p><i>01</i>разбор базы</p><p><i>02</i>разбор реплея</p><p><i>03</i>разбор базы</p><p><i>04</i>разбор базы</p></div><div><h4>7–12 декабря</h4><p><i>07</i>разбор базы</p><p><i>09</i>разбор базы</p><p><i>11</i>разбор дипрана</p><p><i>12</i>разбор дипрана</p></div><div><h4>16–18 декабря</h4><p><i>16</i>разбор реплея и дипрана</p><p><i>17</i>разбор реплея и дипрана</p><p><i>18</i>разбор реплея и дипрана</p></div><div><h4>22–29 декабря</h4><p class="hl"><i>22</i>Квадрат Фиата, часть 2: агро-квадрат</p><p><i>23</i>разбор реплея и дипрана</p><p><i>24</i>разбор реплея и дипрана</p><p><i>29</i>итоги месяца и разбор</p></div></div>
+  </div>
+
+  <div class="gets">
+    <div class="get rv">
+      <h3>Тренировки</h3>
+      <p>Живые созвоны с разбором игры и отдельные занятия по темам. Внутри клуба ставим цели, устраиваем челленджи и мазы — всё как мы любим.</p>
+    </div>
+    <div class="get rv">
+      <h3>Работа над игрой</h3>
+      <p>Закрытые стримы, где я работаю над своей игрой. Разбираем финальные столы, ресерчи поля и стили игры регов и фишей.</p>
+    </div>
+    <div class="get rv">
+      <h3>Библиотека</h3>
+      <p>Материалы и записи всех тренировок. Доступ открыт, пока действует подписка.</p>
+    </div>
+  </div>
+
+  <div class="deck rv">
+    <div class="deck-head">
+      <div>
+        <p class="mo-head">Пример тренировки</p>
+        <h3 class="deck-title">PKO basis · часть 1</h3>
+        <p class="deck-sub">51 слайд: математика bounty, диапазоны под покрытие, стадии и споты. Презентацию в PDF пришлю в телеграм.</p>
       </div>
-      <div class="mo-col">
-        <div class="mo-head">Что входит</div>
-        <ul class="mo-list">
-          <li>Разборы баз</li>
-          <li>Разборы дипранов</li>
-          <li>Тематические тренировки</li>
+      <a class="cta cta-inline" href="https://t.me/leonishe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20PKO%20basis%20%D0%B2%20PDF" target="_blank" rel="noopener">Скачать PDF</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap h-sec h-about">
+  <div class="ab-text rv">
+    <p class="eyebrow">Кто ведёт клуб</p>
+    <h2 class="h-title">Леонид «Leonishe» Бочков</h2>
+<p class="h-body">Играю MTT с 2009 года, сейчас на abi200, в команде Алексея Понякова. Всё, что показываю в клубе, использую в своей игре.</p>
+    <a class="cta cta-inline ab-cta" href="https://t.me/leonishe" target="_blank" rel="noopener">Написать мне в телеграм</a>
+  </div>
+  <div class="ab-fade rv" data-interval="5000">
+    <img src="/assets/leo.jpg" alt="" class="is-on">
+    <img src="/assets/sharkscope.png" alt="">
+  </div>
+</section>
+
+<section class="h-band">
+  <div class="wrap">
+    <h2 class="h-title rv">Почему это не фонд</h2>
+    <p class="h-body rv">Фонд тоже даёт обучение — но берёт за него половину твоего профита и право решать, где и как ты играешь.</p>
+    <div class="vs">
+      <div class="vs-col vs-no rv">
+        <div class="vs-head">Фонд</div>
+        <ul>
+          <li>Даёт обучение</li>
+          <li>Ставит лимиты и расписание</li>
+          <li>Играешь на чужие деньги</li>
+          <li>Уходишь с половиной профита</li>
+          <li>Постоянные аудиты и отчёты</li>
         </ul>
       </div>
-      <div class="mo-foot">
-        <div class="mo-total"><b>80+</b><span>часов тренировок проведено за 3 месяца</span></div>
-      </div>
-    </div>
-
-    <div class="deck rv">
-      <div class="deck-head">
-        <div>
-          <p class="mo-head">Пример тренировки</p>
-          <h3 class="deck-title">PKO basis · часть 1</h3>
-          <p class="deck-sub">51 слайд: математика bounty, диапазоны под покрытие, стадии и споты. Презентацию в PDF пришлю в телеграм.</p>
-        </div>
-        <a class="cta cta-inline" href="https://t.me/leonishe?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%9F%D1%80%D0%B8%D1%88%D0%BB%D0%B8%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BF%D1%80%D0%B5%D0%B7%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8E%20PKO%20basis%20%D0%B2%20PDF" target="_blank" rel="noopener">Скачать PDF</a>
+      <div class="vs-col vs-yes rv">
+        <div class="vs-head">EQLBM.CLUB</div>
+        <ul>
+          <li>Даёт обучение</li>
+          <li>Лимиты и график выбираешь сам</li>
+          <li>Банкролл твой</li>
+          <li>Оставляешь себе всё, что заработал</li>
+          <li>Никакой отчётности</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -751,40 +857,24 @@ body{padding-bottom:clamp(2.5rem,8vw,4rem)}
     </details>
     <details>
       <summary>Возврат денег</summary>
-      <p>Если получил не то, что ожидал — вернём деньги за последний месяц. Если платил вперёд за несколько месяцев, вернём остаток по той же цене, по которой платил, без пересчёта. Мы можем завершить сотрудничество так же, со своей стороны, с полным возвратом средств за последний месяц.</p>
+      <p>Если получил не то, что ожидал — вернём деньги за последний месяц. Если платил вперёд за несколько месяцев, вернём остаток по той же цене, по которой платил, без пересчёта. Мы тоже можем завершить работу со своей стороны — тогда вернём деньги за последний месяц полностью.</p>
     </details>
     <details>
       <summary>Как оплатить</summary>
       <p>Способ оплаты обсуждаем в личке — напиши мне в телеграм. После оплаты в тот же день открываю доступ в Discord.</p>
     </details>
   </div>
-  <p class="pay-ask">Вопросы — <a href="https://t.me/leonishe" target="_blank" rel="noopener">напиши мне в телеграм</a>.</p>
-</section>
 
-<section class="h-band">
-  <div class="wrap">
-    <p class="eyebrow rv">Аффилейт-программа</p>
-<h2 class="h-title rv">Румы, в которых мы играем</h2>
-<p class="h-body rv">Зарегистрируйся в руме через EQLBM и получай рейкбэк + 2 тренировки клуба в месяц.</p>
-<div class="figs rv"><div class="fig"><b>17</b><span>румов</span></div><div class="fig"><b>до 70%</b><span>рейкбэк</span></div><div class="fig"><b>1</b><span>выплата рейкбэка в месяц</span></div></div>
-    <div class="room-strip rv">
-<a href="/rooms/coinpoker/" data-name="CoinPoker" aria-label="CoinPoker"><img src="/assets/rooms/coinpoker.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/truepoker/" data-name="TruePoker" aria-label="TruePoker"><img src="/assets/rooms/truepoker.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/champion/" data-name="Champion Poker" aria-label="Champion Poker"><img src="/assets/rooms/champion.png" alt="" width="48" height="48" loading="lazy"></a>
-      <a href="/rooms/akspoker/" data-name="AKs Poker" aria-label="AKs Poker"><img src="/assets/rooms/akspoker.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/stake/" data-name="Stake" aria-label="Stake"><img src="/assets/rooms/stake.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/betonline/" data-name="BetOnline" aria-label="BetOnline"><img src="/assets/rooms/betonline.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/yapoker/" data-name="YaPoker" aria-label="YaPoker"><img src="/assets/rooms/yapoker.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/blackchip/" data-name="BlackChipPoker" aria-label="BlackChipPoker"><img src="/assets/rooms/blackchip.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/acr/" data-name="ACR" aria-label="ACR"><img src="/assets/rooms/acr.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/pokerking/" data-name="PokerKing" aria-label="PokerKing"><img src="/assets/rooms/pokerking.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/sportsbetting/" data-name="SportsBetting.ag" aria-label="SportsBetting.ag"><img src="/assets/rooms/sportsbetting.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/bcpoker/" data-name="BCPoker" aria-label="BCPoker"><img src="/assets/rooms/bcpoker.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/pokerdom/" data-name="PokerDom" aria-label="PokerDom"><img src="/assets/rooms/pokerdom.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/pinco/" data-name="Pinco Poker" aria-label="Pinco Poker"><img src="/assets/rooms/pinco.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/rptbet/" data-name="RPTBet" aria-label="RPTBet"><img src="/assets/rooms/rptbet.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/nexa/" data-name="NexaPoker" aria-label="NexaPoker"><img src="/assets/rooms/nexa.png" alt="" width="48" height="48" loading="lazy"></a><a href="/rooms/888poker/" data-name="888poker" aria-label="888poker"><img src="/assets/rooms/888poker.png" alt="" width="48" height="48" loading="lazy"></a>    </div>
-    <a class="cta cta-inline" href="/rooms/">Все румы</a>
+  <div class="next rv">
+    <h2 class="h-title">Как записаться</h2>
+    <p>Напиши мне в телеграм. Познакомимся, поговорим о твоих целях в покере и о том, как клуб поможет их закрыть. После оплаты в тот же день открою доступ в Discord.</p>
+    <a class="cta cta-inline" href="https://t.me/leonishe" target="_blank" rel="noopener">Написать в телеграм</a>
   </div>
 </section>
 
-<section class="wrap h-sec h-about">
-  <div class="ab-text rv">
-    <h2 class="h-title">Леонид «Leonishe» Бочков</h2>
-<p class="h-body">Играю MTT с 2009 года, в данный момент abi200, в команде у Алексея Понякова. Тренирую игроков и сам продолжаю играть. Всё, что я показываю в клубе, я применяю в своей стратегии.</p>
-    <a class="cta cta-inline ab-cta" href="https://t.me/leonishe" target="_blank" rel="noopener">Написать мне в телеграм</a>
-  </div>
-  <div class="ab-fade rv" data-interval="5000">
-    <img src="/assets/leo.jpg" alt="" class="is-on">
-    <img src="/assets/sharkscope.png" alt="">
-  </div>
-</section>
+
+
+
 
 
 <script>
